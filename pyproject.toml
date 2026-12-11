@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kubernetes-vertical-pod-autoscaler-validator"
+version = "1.0.0"
+description = "Deterministic VPA consistency, atomic resize and safe migration validator"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+vpa-validator = "vpa_validator.cli:main"
+
+[tool.setuptools]
+packages = ["vpa_validator"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
